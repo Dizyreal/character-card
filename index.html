@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Карточка персонажа</title>
+    <link rel="icon" href="images/star.png" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preload" as="image" href="images/frog.png" />
+    <link rel="preload" as="image" href="images/kolobok.png" />
+    <link rel="preload" as="image" href="images/mage.png" />
+    <link rel="preload" as="image" href="images/rogue.png" />
+  </head>
+  <body>
+    <div id="card" class="card red">
+      <div class="portrait">
+        <select id="quest-select" aria-label="Выбрать персонажа">
+          <option value="quest1">Воин</option>
+          <option value="quest2">Лягушка</option>
+          <option value="quest3">Колобок</option>
+          <option value="quest4">Маг</option>
+          <option value="quest5">Разбойник</option>
+        </select>
+        <h1>Громила</h1>
+        <p class="xp" aria-live="polite">
+          <img src="images/star.png" alt="" />
+          Опыт: <span id="experience">0</span>
+        </p>
+      </div>
+
+      <div class="tabs">
+        <button id="stats" class="active" aria-pressed="true" aria-controls="attributes">
+          <img src="images/heart.png" alt="" /> Характеристики
+        </button>
+        <button id="inventory" aria-pressed="false" aria-controls="items">
+          <img src="images/bag.png" alt="" /> Инвентарь
+        </button>
+      </div>
+
+      <div id="attributes" class="stats active">
+        <p class="strength">
+          <img src="images/sword.png" alt="" /> Сила
+          <span class="bar"></span> <b>15</b>
+        </p>
+        <p class="agility">
+          <img src="images/feather.png" alt="" /> Ловкость
+          <span class="bar"></span> <b>8</b>
+        </p>
+        <p class="endurance">
+          <img src="images/shield.png" alt="" /> Выносливость
+          <span class="bar"></span> <b>12</b>
+        </p>
+        <p class="intelligence">
+          <img src="images/book.png" alt="" /> Интеллект
+          <span class="bar"></span> <b>3</b>
+        </p>
+      </div>
+      <div id="items" class="stats inventory">
+        <ul>
+          <li><img src="images/sword.png" alt="" /><span>Меч</span></li>
+          <li><img src="images/shield.png" alt="" /><span>Щит</span></li>
+          <li><img src="images/potion.png" alt="" /><span>Зелье здоровья</span></li>
+        </ul>
+      </div>
+
+      <div class="actions">
+        <button id="complete">
+          <img src="images/swords.png" alt="" /> Выполнить задание
+        </button>
+        <button id="quest">
+          <img src="images/bell.png" alt="" /> Оповещение квеста
+        </button>
+      </div>
+    </div>
+
+    <div id="overlay" class="overlay">
+      <div class="quest-alert" role="dialog" aria-modal="true" aria-labelledby="quest-title" aria-describedby="quest-text">
+        <img src="images/scroll.png" alt="" />
+        <h2 id="quest-title">Новый квест!</h2>
+        <p id="quest-text">Победи дракона!</p>
+        <button id="close-alert">ОК</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,340 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 18px 12px;
+  background: #100e1d url("images/night.png") center / cover;
+  color: #fff6ea;
+  font: 16px "Segoe UI", Arial, sans-serif;
+}
+
+h1, h2, p, ul {
+  margin: 0;
+}
+
+button, select {
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+button:focus-visible, select:focus-visible {
+  outline: 3px solid white;
+  outline-offset: -4px;
+}
+
+/* тут у каждого перса своя картинка и цвета */
+.red {
+  --background: #281a22;
+  --portrait: url("images/warrior.png");
+  --accent: #ffcb7b;
+}
+
+.green {
+  --background: #122c23;
+  --portrait: url("images/frog.png");
+  --accent: #b7ee85;
+}
+
+.purple {
+  --background: #2c1c37;
+  --portrait: url("images/kolobok.png");
+  --accent: #ffca88;
+}
+
+.blue {
+  --background: #111f3a;
+  --portrait: url("images/mage.png");
+  --accent: #8edfff;
+}
+
+.teal {
+  --background: #10282b;
+  --portrait: url("images/rogue.png");
+  --accent: #78ebc4;
+}
+
+.card, .quest-alert {
+  border: 1px solid #ebc78e85;
+  border-radius: 20px;
+  box-shadow: 0 24px 70px #02010ac9, 0 0 0 4px #0f0b1799;
+}
+
+.card {
+  --gap: clamp(14px, 5vw, 28px);
+  width: 100%;
+  max-width: 492px;
+  margin: auto;
+  overflow: hidden;
+  background-color: var(--background);
+}
+
+.portrait {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  aspect-ratio: 2 / 1;
+  padding: 4.5% var(--gap) 4%;
+  background:
+    linear-gradient(0deg, var(--background), transparent 40%),
+    linear-gradient(35deg, #0d081bd9, transparent 53%),
+    var(--portrait) center / cover;
+}
+
+select {
+  color-scheme: dark;
+  background-color: #171123e8;
+  border: 1px solid #ffe6bc78;
+  border-radius: 9px;
+  padding: 8px 12px;
+  font-size: 15px;
+}
+
+select:hover {
+  border-color: var(--accent);
+}
+
+h1, h2 {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+h1 {
+  margin-top: auto;
+  font-size: clamp(29px, 9.5vw, 48px);
+  letter-spacing: -0.035em;
+  text-shadow: 0 3px 6px #090617;
+}
+
+.xp {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 18px;
+  font-weight: 600;
+  text-shadow: 0 1px 5px black;
+}
+
+.xp img {
+  width: 22px;
+}
+
+/* вкладки */
+.tabs {
+  display: flex;
+  border-bottom: 1px solid #ffffff24;
+}
+
+button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.tabs button {
+  width: 50%;
+  padding: 16px 0;
+  color: #d3cbd3;
+  font-size: clamp(14px, 3.8vw, 17px);
+}
+
+.tabs img {
+  width: 21px;
+}
+
+.tabs button:not(.active) img {
+  filter: grayscale(1);
+}
+
+.tabs button:hover, #quest:hover {
+  background-color: #ffffff0b;
+}
+
+.tabs .active {
+  color: var(--accent);
+  box-shadow: 0 2px var(--accent);
+  background: linear-gradient(transparent, #ffffff08);
+}
+
+.stats {
+  display: none;
+  padding: 18px var(--gap);
+  font-weight: 600;
+}
+
+.stats.active {
+  display: block;
+}
+
+/* тут типо 1 полоска это 1 очко, всего их 15 */
+.stats p {
+  display: grid;
+  grid-template-columns: 29px 118px 1fr 22px;
+  align-items: center;
+  gap: 12px;
+  height: 41px;
+}
+
+.stats p img {
+  width: 100%;
+}
+
+.stats b {
+  text-align: right;
+  font-size: 18px;
+}
+
+.strength { --color: #ff7060; }
+.agility { --color: #83e489; }
+.endurance { --color: #6fc1ff; }
+.intelligence { --color: #bf91ff; }
+
+.bar {
+  height: 12px;
+  background: linear-gradient(to right, var(--color) calc(var(--value) / 15 * 100%), #ffffff1f 0);
+  mask: repeating-linear-gradient(to right, black 0 calc(100% / 15 - 3px), transparent 0 calc(100% / 15));
+}
+
+.inventory ul {
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.inventory li {
+  height: 164px;
+  display: grid;
+  grid-template-rows: 70px 40px;
+  place-items: center;
+  align-content: center;
+  gap: 10px;
+  text-align: center;
+  line-height: 1.15;
+  border: 1px solid #ffffff22;
+  background: #08061536;
+  border-radius: 12px;
+}
+
+.inventory img {
+  width: min(68px, 75%);
+}
+
+/* кнопки снизу */
+.actions {
+  display: grid;
+  gap: 12px;
+  padding: 0 var(--gap) var(--gap);
+}
+
+.actions img {
+  width: 24px;
+}
+
+.actions button, #close-alert {
+  min-height: 52px;
+  border-radius: 10px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+#complete, #close-alert {
+  color: #281709;
+  background: linear-gradient(#ffe197, #ffbb55);
+  box-shadow: inset 0 2px #fff3bd, inset 0 -3px #ce7930;
+}
+
+#complete:hover, #close-alert:hover {
+  filter: brightness(1.08);
+}
+
+.actions button:active, #close-alert:active {
+  transform: translateY(2px);
+}
+
+#quest {
+  color: #ffe1a3;
+  border: 1px solid #ffdb9169;
+}
+
+/* окошко с квестом */
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: #070412c9;
+  z-index: 1;
+  padding: 16px;
+  overflow: auto;
+}
+
+.overlay.active {
+  display: flex;
+}
+
+.quest-alert {
+  margin: auto;
+  width: min(360px, 100%);
+  padding: 28px;
+  text-align: center;
+  background: #231d32;
+}
+
+.quest-alert img {
+  width: 62px;
+}
+
+h2 {
+  margin-top: 12px;
+  color: #ffda8c;
+  font-size: 28px;
+}
+
+.quest-alert p {
+  margin: 12px 0 24px;
+  line-height: 1.5;
+}
+
+@media (max-width: 440px) {
+  select {
+    font-size: 14px;
+    padding: 5px 8px;
+  }
+
+  .tabs button {
+    gap: 5px;
+  }
+
+  .tabs img {
+    width: 17px;
+  }
+
+  .stats {
+    font-size: 14px;
+  }
+
+  .stats p {
+    grid-template-columns: 24px 100px 1fr 19px;
+    gap: 7px;
+  }
+
+  .stats b {
+    font-size: 16px;
+  }
+
+  .inventory ul {
+    gap: 6px;
+  }
+}
